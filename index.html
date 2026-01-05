@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$MADURO Web3 Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; background: #0a0a0a; }
+        #canvas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .ui-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .ui-overlay > * { pointer-events: auto; }
+        .hidden { display: none !important; }
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+        .jumping { animation: jump 0.5s ease-out; }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <div id="canvas-container"></div>
+    
+    <div class="ui-overlay">
+        <!-- Wallet Connect Button -->
+        <div class="absolute top-4 right-4">
+            <button id="walletBtn" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg font-semibold transition-all duration-200 shadow-lg hover:shadow-purple-500/25">
+                <span id="walletText">Connect Wallet</span>
+            </button>
+        </div>
+
+        <!-- $MADURO Balance Dashboard -->
+        <div class="absolute top-4 left-4 bg-gray-900/90 backdrop-blur-sm rounded-xl p-6 border border-purple-500/30 shadow-2xl">
+            <h2 class="text-xl font-bold mb-2 text-purple-400">$MADURO Balance</h2>
+            <div class="text-3xl font-bold text-white" id="balance">0</div>
+            <div class="text-sm text-gray-400 mt-1">Tokens Earned</div>
+        </div>
+
+        <!-- Shop Items Display -->
+        <div class="absolute top-44 left-4 w-48 bg-gray-900/90 backdrop-blur-sm rounded-xl p-4 border border-purple-500/30 shadow-2xl">
+            <h3 class="text-sm font-bold mb-2 text-purple-400">🛍️ Shop</h3>
+            <div id="shopItemsDisplay" class="grid grid-cols-2 gap-2">
+                <!-- Shop items will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Token Utility Info -->
+        <div id="tokenUtilityInfo" class="absolute bottom-4 left-4 right-4 max-w-md mx-auto bg-gray-900/90 backdrop-blur-sm rounded-xl p-6 border border-purple-500/30 shadow-2xl hidden">
+            <h3 class="text-lg font-bold mb-3 text-purple-400">$MADURO Token Utility</h3>
+            <ul class="text-sm text-gray-300 space-y-2">
+                <li class="flex items-start">
+                    <span class="text-purple-500 mr-2">▸</span>
+                    Click the avatar to earn +10 $MADURO tokens
+                </li>
+                <li class="flex items-start">
+                    <span class="text-purple-500 mr-2">▸</span>
+                    Use tokens for in-game power-ups and upgrades
+                </li>
+                <li class="flex items-start">
+                    <span class="text-purple-500 mr-2">▸</span>
+                    Stake tokens to earn passive rewards
+                </li>
+                <li class="flex items-start">
+                    <span class="text-purple-500 mr-2">▸</span>
+                    Trade tokens on decentralized exchanges
+                </li>
+                <li class="flex items-start">
+                    <span class="text-purple-500 mr-2">▸</span>
+                    <span class="text-yellow-400 font-semibold">Click the model to unlock your accessories!</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Click Counter -->
+        <div class="absolute top-4 left-1/2 transform -translate-x-1/2 bg-gray-900/90 backdrop-blur-sm rounded-lg px-4 py-2 border border-purple-500/30">
+            <div class="text-sm text-gray-400">Clicks: <span id="clickCount" class="text-white font-bold">0</span></div>
+        </div>
+
+    
+
+        <!-- Shop Sidebar -->
+        <div id="shopSidebar" class="absolute top-0 right-0 h-full w-1/2 bg-gray-900/95 backdrop-blur-sm border-l border-purple-500/30 transform translate-x-full transition-transform duration-300 z-20">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-purple-400">🛍️ Shop</h2>
+                    <button id="closeShopBtn" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                
+                <div class="mb-4 bg-gray-800/50 rounded-lg p-3">
+                    <div class="text-sm text-gray-400">Your Balance</div>
+                    <div class="text-2xl font-bold text-white"><span id="shopBalance">0</span> $MADURO</div>
+                </div>
+
+                <div id="shopItems" class="space-y-3 max-h-96 overflow-y-auto">
+                    <!-- Shop items will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
